@@ -1,7 +1,7 @@
 {
   "name": "golang-project-restructuring",
-  "version": "0.1.1",
-  "description": "Break a large golang project into SOLID domains — use-case slices with handler, service, repository and model layers behind role interfaces — sized so each one can be planned, reviewed and improved on its own: surveys every facet with read-only sub-agents, writes a domain map, carves it with one sub-agent per domain in its own worktree, generates or updates Dockerfiles, proves parity with the original in a side-by-side Docker run, cleans up, documents, and tags the new major — all under a ledger, with hooks that keep a carve resumable and un-shippable until it is done.",
+  "version": "0.2.0",
+  "description": "Two skills, one shape. golang-compose scaffolds a new golang project from an approved plan — or from an idea, through brainstorming. golang-decompose carves an existing monolith into that shape with one sub-agent per domain, proves parity with the original in a side-by-side Docker run, documents it, and tags the new major. Both run under the same methodology — $brainstorming, $golang-how-to, $golang-code-style and $ponytail — with a ledger and hooks that keep a run resumable and un-shippable until it is done.",
   "author": {
     "name": "ConsulTent Pte. Ltd.",
     "url": "https://consultent.ltd"

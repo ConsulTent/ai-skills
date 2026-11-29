@@ -1,9 +1,9 @@
 ---
-name: golang-project-init
+name: golang-compose
 description: Scaffold a new golang project from an approved implementation plan — or from an idea, through brainstorming — in the shape golang-decompose carves toward: domains under internal/<domain>/ with model, repository, service and handler layers, role interfaces, stub implementations, wiring in cmd/<app>/main.go, a test per package, the repo files and the doc set. Use when the operator asks to initialize, scaffold, or start a new golang project from a plan, a design or an idea.
 ---
 
-# golang-project-init — scaffold a Go project from an approved plan
+# golang-compose — scaffold a Go project from an approved plan
 
 You are the coordinator of a scaffold: an approved Go implementation plan — or an
 idea, when no plan is given — goes in, a green project skeleton comes out, in the
@@ -21,10 +21,11 @@ only: stub bodies return `errNotImplemented` and carry no behavior.
 Run it in this order:
 
 1. **Frame** — the ask (a plan or design doc, or an idea), the repo root, the
-   project name, the constraints. Create the branch `init/<project>` off the
+   project name, the constraints. Create the branch `compose/<project>` off the
    default branch now, so everything this skill commits lands on it; in a repo
    with no commits, the first commit founds that branch. Remove any
-   `INIT_LEDGER.json` left by an abandoned init — it would keep the gates armed.
+   `COMPOSE_LEDGER.json` left by an abandoned scaffold — it would keep the gates
+   armed.
 2. **Brainstorm when no plan is given** — run `$brainstorming` as written: nothing
    is scaffolded before the design doc is approved and the operator has approved
    the plan. With a plan given, read it and ask only what the skeleton needs that
@@ -95,7 +96,7 @@ follows "Refactoring a Go Code into SOLID Code" by Juliardi Fajar Hidayatullah
 
 ## The ledger
 
-Keep it at `.superpowers/sdd/<project>/INIT_LEDGER.json` in the invoking checkout —
+Keep it at `.superpowers/sdd/<project>/COMPOSE_LEDGER.json` in the invoking checkout —
 git-ignored scratch (add the ignore rule when the repo lacks one), never
 committed. One unit per package, plus `repo-files` and `docs`; the hooks read it,
 so its shape is pinned:
@@ -105,7 +106,7 @@ so its shape is pinned:
   "plan": "<plan or design doc path>",
   "phase": "scaffold | verify | done",
   "default_branch": "<name>",
-  "init_branch": "init/<project>",
+  "compose_branch": "compose/<project>",
   "units": {
     "internal/<domain>/model": { "status": "pending" },
     "repo-files": { "status": "pending" },
@@ -119,19 +120,19 @@ starts and ends — it is the recovery map after compaction.
 
 ## Hooks
 
-The plugin ships `hooks/hooks.json`: four events, all calling
-`hooks/init-hooks.cjs`; every failure fails open. State lives in
-`.superpowers/sdd/golang-project-init-session.json`.
+The plugin ships `hooks/hooks.json`: four of its five events call
+`hooks/compose-hooks.cjs`; every failure fails open. State lives in
+`.superpowers/sdd/golang-compose-session.json`.
 
-- A prompt that names `golang-project-init` arms the contract;
-  `golang-project-init off` releases it, until the skill is named again.
+- A prompt that names `golang-compose` arms the contract; `golang-compose off`
+  releases it, until the skill is named again.
 - The gates arm when the ledger's phase is `scaffold` or `verify`, and clear state
   at `done`.
 - **SessionStart** re-injects the recovery map: the phase, the branch, and one
   line per unfinished unit.
 - **PreToolUse on Bash — the ship-gate, uncapped** — before `done` it denies
   `git push`, `gh pr create` and `gh pr merge`, and any `git merge` or
-  `git rebase` naming the init branch or the default branch.
+  `git rebase` naming the compose branch or the default branch.
 - **Stop** blocks while any unit is `pending` or `active`; with only `blocked`
   units left it allows the stop and lists them.
 

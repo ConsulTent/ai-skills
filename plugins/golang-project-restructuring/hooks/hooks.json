@@ -11,6 +11,17 @@
             "statusMessage": "Checking golang-decompose contract"
           }
         ]
+      },
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/compose-hooks.cjs\" session-start",
+            "timeout": 5,
+            "statusMessage": "Checking golang-compose contract"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -21,6 +32,16 @@
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/decompose-hooks.cjs\" prompt-submit",
             "timeout": 5,
             "statusMessage": "Checking golang-decompose contract"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/compose-hooks.cjs\" prompt-submit",
+            "timeout": 5,
+            "statusMessage": "Checking golang-compose contract"
           }
         ]
       }
@@ -49,6 +70,17 @@
             "statusMessage": "golang-decompose ship-gate"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/compose-hooks.cjs\" pretool-use",
+            "timeout": 5,
+            "statusMessage": "golang-compose ship-gate"
+          }
+        ]
       }
     ],
     "Stop": [
@@ -59,6 +91,16 @@
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/decompose-hooks.cjs\" stop",
             "timeout": 10,
             "statusMessage": "golang-decompose carve gate"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/compose-hooks.cjs\" stop",
+            "timeout": 10,
+            "statusMessage": "golang-compose scaffold gate"
           }
         ]
       }
