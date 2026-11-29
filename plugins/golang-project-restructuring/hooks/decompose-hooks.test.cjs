@@ -87,11 +87,14 @@ check("case-insensitive activation writes state", fs.existsSync(stateFile(p)));
 r = say(p, "GOLANG-DECOMPOSE off, please");
 check("`off` without a sigil releases", readJSON(stateFile(p)).off === true);
 
-// 6. Map approval: the carve-start reminder, once a ledger is opened.
+// 6. Map approval: the carve-start reminder, once a ledger reads `map`.
 p = project("approval");
 activate(p);
 r = run("tool-use", { cwd: p, stdin: {} });
 check("map approval before the ledger is opened: silent", silent(r), r.out);
+ledger(p, "survey", { "survey:structure": agent("done", 4) });
+r = run("tool-use", { cwd: p, stdin: {} });
+check("a design approved under `survey` is not the map's approval: silent", silent(r), r.out);
 ledger(p, "map", { "survey:structure": agent("done", 4) });
 r = run("tool-use", { cwd: p, stdin: {} });
 check("map approval injects the carve-start reminder", /map approved/.test(ctxOf(r) || ""), ctxOf(r));

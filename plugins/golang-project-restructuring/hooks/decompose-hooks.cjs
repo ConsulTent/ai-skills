@@ -180,10 +180,11 @@ function pretoolUse(data) {
 
 function toolUse(data) {
   const state = readState(data);
-  if (!state || state.off || !ledgers(data).length) return; // no contract, or nothing opened to carve
+  // Only the map's approval, in phase `map` — a design approved earlier is not it.
+  if (!state || state.off || !ledgers(data).some((l) => l.phase === "map")) return;
   inject(
     "PostToolUse",
-    "DECOMPOSE: map approved — the carve starts now. Create the integration worktree on the carve branch, run Docker pass 1, " +
+    "DECOMPOSE: map approved — the carve starts now. Run Docker pass 1, " +
       "then dispatch wave 1 with one worktree per carver, $ponytail on every agent, and the ledger updated with every dispatch. " +
       "$golang-decompose off exits the contract.",
   );

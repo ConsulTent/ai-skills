@@ -10,9 +10,13 @@ come out. Edit no source yourself — every code change happens inside an agent'
 carve is structural only; a behavioral finding goes to the map's "Deferred observations"
 and is never carved.
 
-- **Every agent** carries `$ponytail` (precedence) plus its assigned skills, loaded by
-  reading the SKILL.md files directly (the Skill tool refuses ambiguous names in
-  sub-agents). Agents dispatch no sub-agents.
+- **`$ponytail`** rides you, with precedence: the smallest carve the ask needs.
+- **`$brainstorming`** supplies the plan when there is none, **`$golang-how-to`**
+  routes the samber skills, and **`$golang-code-style`** shapes every file written
+  from scratch. Load each by reading its SKILL.md directly (the Skill tool refuses
+  ambiguous names in sub-agents).
+- **Every agent** also carries `$ponytail` (precedence) plus its assigned skills, and
+  dispatches no sub-agents.
 - **An agent gets a brief file** — its unit only, never the whole map. Briefs, reports
   and review packages are files in the ledger workspace; an agent returns only status,
   commits, a one-line test summary and concerns, as in `DONE — 2 commits — go
@@ -45,27 +49,37 @@ on their own.
 Run the pipeline in this order:
 
 1. **Runtime parameters.**
-2. **Frame** — the ask, the repo root, constraints, public packages whose API is
-   frozen.
+2. **Frame** — the ask (a plan or design doc, or just the repo and the goal), the repo
+   root, constraints, public packages whose API is frozen. Create
+   `decompose/<project>` and its integration worktree now, so everything this skill
+   commits lands there.
 3. **Open the ledger.**
 4. **Survey** — read-only agents in parallel.
-5. **Write the domain map** and commit it to the repo's plan directory.
-6. **The operator's ruling** — carving starts on the operator's word. Nothing after it
+5. **Brainstorm when no plan is given** — run `$brainstorming` as written, with the
+   survey as its recon: nothing is mapped before the design doc is approved and the
+   operator has approved the plan. With a plan given, read it and ask only what the
+   carve needs that it leaves open.
+6. **Route** — `$golang-how-to` picks the samber skills for each domain's surfaces;
+   they become the map's assignments.
+7. **Write the domain map** in the integration worktree and commit it to the repo's
+   plan directory.
+8. **The operator's ruling** — carving starts on the operator's word. Nothing after it
    waits for a word.
-7. **Docker pass 1.**
-8. **Carve** in parallel waves.
-9. **Merge** into `decompose/<project>`.
-10. **Docker pass 2.**
-11. **The convergence run.**
-12. **Cleanup.**
-13. **Documentation.**
-14. **Release.**
+9. **Docker pass 1.**
+10. **Carve** in parallel waves.
+11. **Merge** into `decompose/<project>`.
+12. **Docker pass 2.**
+13. **The convergence run.**
+14. **Cleanup.**
+15. **Documentation.**
+16. **Release.**
 
 ## The domain map
 
 Write the domain map as one plan document:
 
-- **Context** — the ask, the survey's ground truth, the constraints.
+- **Context** — the ask, the plan and the design doc when there is one, the survey's
+  ground truth, the constraints.
 - **The design** — the target layout; the kernel pinned with exact signatures and its
   named consumers; then one `Dk` per domain: actor, packages current → target, layers,
   its own interfaces named by role, the pinned cross-domain contracts it consumes, what
@@ -93,7 +107,7 @@ sub-agent with `runs`, `changes`, `status`, as sccgo's ledger does.
   "agents": {
     "carve:<domain>": {
       "runs": 0, "status": "pending",
-      "skills": ["golang-refactoring", "golang-database"],
+      "skills": ["golang-refactoring", "golang-code-style", "golang-database"],
       "worktree": "<path>", "branch": "carve/<domain>", "base": "<sha>",
       "brief": "<path>", "report": "<path>", "changes": []
     }
@@ -106,8 +120,9 @@ sub-agent with `runs`, `changes`, `status`, as sccgo's ledger does.
 - `$ponytail` rides every agent and is not an entry of its own.
 - Update the ledger in the same message as every dispatch and report, never only in
   todos, and keep `phase` in step with the pipeline (its values are the stages, in
-  order) — the hooks arm and release on it. The ledger is the recovery map after
-  compaction: trust it, `git worktree list` and `git log`.
+  order) — the hooks arm and release on it. Brainstorming and routing run under
+  `survey`; set `map` when the domain map is written. The ledger is the recovery map
+  after compaction: trust it, `git worktree list` and `git log`.
 - The filename differs from sccgo's `USED_SKILLS.json` on purpose: sccgo's hooks read
   every file of that name as one of theirs.
 
@@ -151,7 +166,8 @@ the agents run them as written.
 
 ## Deciding the cut
 
-Decide the cut by the primary source, with the secondary as its guardrail:
+Decide the cut within the plan's goals and constraints, by the primary source, with
+the secondary as its guardrail:
 
 - Primary — "Refactoring a Go Code into SOLID Code" by Juliardi Fajar Hidayatullah
   (Medium, 2022), including its closing comment that Go file and folder names carry
@@ -200,10 +216,12 @@ first.
 - **The brief is a file** and the single source of requirements: that domain's `Dk`,
   its Task, the global constraints, the pinned contracts it consumes, its worktree and
   base. Never the whole map.
-- **Skills**: `$ponytail` always, with precedence, plus the map's assignments —
-  `golang-refactoring` by default and one per surface (`golang-database` for a
-  repository, `golang-concurrency` for goroutines or workers, the gRPC, GraphQL, CLI
-  or flag skill for that transport: `golang-grpc`, `golang-graphql`, `golang-cli`).
+- **Skills**: `$ponytail` always, with precedence, `golang-refactoring` and
+  `golang-code-style` for every carver, plus what `$golang-how-to` routed for the
+  domain's surfaces.
+- **Written from scratch takes `$golang-code-style`** — a new interface, a
+  constructor, the rewired `main`, a doc. Moved code moves as it is, so the carve
+  stays a pure move.
 - **The carver** works only in its worktree, follows `golang-refactoring`'s core
   loop, commits each step with the map's subject, never edits a Dockerfile (the Docker
   agent owns them), and records in its report any Docker impact (a moved binary or
@@ -230,9 +248,10 @@ git-ignored directory. In each one run `go mod download`, then a green baseline
 `go build ./... && go vet ./... && go test ./...` — red is the operator's call before
 any carve, because a red baseline makes every later failure ambiguous.
 
-Keep one integration worktree on `decompose/<project>`, off the default branch, and
-one worktree and branch (`carve/<domain>`) per in-flight carver; parallel carvers
-never share one. Name each worktree, branch and base in the ledger.
+The integration worktree on `decompose/<project>`, off the default branch, is created
+in Frame: the design doc, the plan and the domain map are committed there. Keep one
+worktree and branch (`carve/<domain>`) per in-flight carver; parallel carvers never
+share one. Name each worktree, branch and base in the ledger.
 
 ## Dockerfiles
 
@@ -280,11 +299,11 @@ Run each on its own.
   — then runs `go mod tidy`.
 - **Imported modules**: when other repos import the module, an agent carrying
   `golang-dependency-management` applies the `/vN` module-path suffix.
-- **Documentation**, by `golang-documentation`: one agent per carved-out section, in
-  parallel, writes the `README.md` in its section; one agent writes
-  `docs/PROJECT_MAP.md` — an `@`-link to each README — and links it from the root
-  `AGENTS.md` (created with that link when absent). The architecture doc — the
-  design contract — is rewritten to the as-built structure; create it when none
+- **Documentation**, by `golang-documentation` with `$golang-code-style`: one agent
+  per carved-out section, in parallel, writes the `README.md` in its section; one
+  agent writes `docs/PROJECT_MAP.md` — an `@`-link to each README — and links it from
+  the root `AGENTS.md` (created with that link when absent). The architecture doc —
+  the design contract — is rewritten to the as-built structure; create it when none
   exists.
 - **Final proof**: build/vet/test green, and the parity harness runs once more.
 - **Release**: grep-verify `run.env` and delete it; the ledger's `phase` goes to
@@ -306,8 +325,8 @@ The plugin ships `hooks/hooks.json`: five events, all calling
   unfinished agent with its worktree and branch.
 - **UserPromptSubmit** shows one status line per prompt, and the full ledger every
   3 completed agent runs.
-- **PostToolUse on ExitPlanMode** injects the carve-start reminder at the map's
-  approval.
+- **PostToolUse on ExitPlanMode** injects the carve-start reminder only when the
+  ledger's phase is `map` — the map's approval, never an earlier one.
 - **PreToolUse on Bash — the ship-gate, uncapped** — before `release` it denies
   `git push`, `gh pr create` and `gh pr merge`, and any `git merge` or `git rebase`
   naming the carve branch or the default branch.
@@ -317,10 +336,12 @@ The plugin ships `hooks/hooks.json`: five events, all calling
 ## Hard rules
 
 - The coordinator edits no source; agents dispatch no sub-agents.
-- Every agent carries `$ponytail`.
+- The coordinator and every agent carry `$ponytail`.
 - A carver gets its brief, never the whole map, and never edits a Dockerfile.
 - Update the ledger with every dispatch and report.
-- Keep the carve structural only.
+- Keep the carve structural only: moved code moves as it is, and
+  `$golang-code-style` shapes only files written from scratch.
+- With no plan given, nothing is mapped before an approved design and plan.
 - Cite symbols, never `file.go:NNN`.
 - Runtime parameters never enter committed files, and never the live server's values
   in the harness.
