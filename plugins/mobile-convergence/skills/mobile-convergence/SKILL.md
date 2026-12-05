@@ -215,6 +215,12 @@ stopping and inject reminders; any hook failure fails open.
 - **Symbol citations only** in every markdown the plan touches (`WidgetName` / `funcName` —
   never a source file name followed by a line number); re-run the docs guard after any
   plan-file edit and again after any ledger text lands.
+- **Grep is the index; no hand-kept symbol-index markdown** — widgets, classes and
+  modules are located through the project's map doc (when the plan writes mapping
+  documentation, it is a package map with a **Finding things** section: the route names
+  its screen, a symbol scan names its file) plus one grep — never through a maintained
+  symbol-to-file index, which rots silently and costs more detection cycles than it
+  saves.
 - **Credentials never enter committed files** — plans, ledgers, STATUS, fixtures, logs;
   keys ride command lines or env at runtime; scratch is grep-verified before deletion.
 - **TDD RED-first** on every behavioral task; a RED that cannot fail is not a pin.

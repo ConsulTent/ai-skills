@@ -170,6 +170,15 @@ reminders; any hook failure fails open.
 - **Symbol citations only** in every markdown the plan touches (`TestX` / `funcName` — never
   a source file name followed by a line number); re-run the docs guard after any plan-file
   edit and again after any ledger text lands.
+- **Grep is the index; no hand-kept symbol-index markdown** — functions and domains are
+  located through the project's map doc (`docs/PROJECT_MAP.md`, which carries a
+  **Finding things** section: the route register names its domain per line, a symbol
+  scan names its package) plus one grep — never through a maintained symbol-to-package
+  index, which rots silently and costs more detection cycles than it saves; where a
+  restructuring created forwarders, they are the compile-checked mapping. When the plan
+  writes or reviews mapping documentation, it writes the drill, never the index.
+  a source file name followed by a line number); re-run the docs guard after any plan-file
+  edit and again after any ledger text lands.
 - **Credentials never enter committed files** — plans, ledgers, STATUS, fixtures, logs;
   keys ride command lines or env at runtime; scratch is grep-verified before deletion.
 - **TDD RED-first** on every behavioral task; a RED that cannot fail is not a pin.

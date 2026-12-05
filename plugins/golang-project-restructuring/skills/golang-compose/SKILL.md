@@ -86,6 +86,10 @@ rides in the first package's commit:
    `@docs/PROJECT_MAP.md` and the always-load directive that
    `golang-project-layout`'s initialization checklist writes at project creation,
    a README per domain, and `docs/PROJECT_MAP.md` with an `@`-link to each.
+   PROJECT_MAP opens with a **Finding things** section: grep is the index, the
+   route register names its domain per line, and a hand-kept symbol-to-package
+   index markdown is never created (it rots silently and costs more detection
+   cycles than it saves).
 
 A created directory is a valid package name — one lowercase word, no hyphens or
 underscores (`appsearch`, `userservice`) — and the package name equals the

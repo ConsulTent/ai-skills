@@ -304,7 +304,10 @@ Run each on its own.
   agent writes `docs/PROJECT_MAP.md` — an `@`-link to each README — and links it from
   the root `AGENTS.md` (created with that link when absent). The architecture doc —
   the design contract — is rewritten to the as-built structure; create it when none
-  exists.
+  exists. PROJECT_MAP carries a short **Finding things** section: grep is the index
+  (one scan beats any hand-kept one), the carve's mapping lives in the compile-checked
+  forwarders, and a hand-kept symbol-to-package index markdown is never created — it
+  rots silently and costs more detection cycles than it saves.
 - **Final proof**: build/vet/test green, and the parity harness runs once more.
 - **Release**: grep-verify `run.env` and delete it; the ledger's `phase` goes to
   `release`; `decompose/<project>` merges into the default branch; its head is tagged
