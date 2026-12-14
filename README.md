@@ -9,6 +9,8 @@ Claude Code plugin, a ZCode plugin, or copied into any agent that supports the
 | Skill | What it does |
 |---|---|
 | `homebrew-publishing` | Publish, update, or debug Homebrew packages: taps, formula authoring (Go CLIs and others), tap CI with `brew test-bot`, version bumps, homebrew-core eligibility and submission, the AI/LLM disclosure policy |
+| `evolutionary-database-design` | Schema and data changes the evolutionary way (Sadalage/Fowler/Ambler): one small migration per change, expand → migrate → contract for anything destructive, the named database refactorings, NoSQL document versioning and event upcasting, a review checklist, and `scripts/next_migration.py` to allocate migration numbers and catch duplicates |
+| `sirivision-config` | Configure Sirivision managed switches over their Cisco-lookalike CLI: the two-stage SSH login, management IP, the silent `ip default-gateway` trap, VLANs, trunk/hybrid/QinQ ports, port isolation, LAG, backup — verified on an SR-S25G3420F (firmware 3.5.0.10), with `show info` to identify your unit and a read-only `scripts/probe.py` |
 | `sccgo` | **SCCGO — Software Convergence Crafting for Go.** The golang software factory: drive a golang plan from root-caused intent to a CONVERGED, reviewed state via the used-skills protocol, then hand off to SDD execution. Ships `workflows/update-skills.dwf.ts` — a ZCode dynamic workflow that syncs its skill families (samber-cc golang, impeccable, ponytail, hallmark) from their upstream git repos |
 | `mobile-convergence` | The Android software factory: drive a Flutter/Dart plan from root-caused intent to a CONVERGED, reviewed state via the used-skills protocol, then hand off to SDD execution. Battery: the official 25 flutter/dart skills from [flutter/agent-plugins](https://github.com/flutter/agent-plugins) and [dart-lang/skills](https://github.com/dart-lang/skills) |
 | `golang-decompose` | Break a large golang project into SOLID domains sized for independent work: a survey with read-only sub-agents, a domain map for the operator's ruling, a carve with one sub-agent per domain in its own worktree, Dockerfiles generated or updated, end-to-end parity with the original proven by a side-by-side Docker run, cleanup, one README per section, and a new major tag — tracked in a ledger, with hooks that keep a carve resumable and un-shippable until done |
@@ -69,7 +71,8 @@ npx skills add ConsulTent/ai-skills -s homebrew-publishing -g -a <agent> -y
 ```
 
 The [skills CLI](https://github.com/vercel-labs/skills) indexes the repo's first `skills/`
-directory, which covers `homebrew-publishing`. `sccgo` sits one plugin deeper than the scan
+directory, which covers `homebrew-publishing`, `evolutionary-database-design` and
+`sirivision-config`. `sccgo` sits one plugin deeper than the scan
 reaches — add it from a local clone:
 
 ```

@@ -8,8 +8,8 @@
     {
       "name": "ai-skills",
       "source": "./plugins/ai-skills",
-      "description": "Homebrew publishing: taps, formula authoring, tap CI, homebrew-core submission",
-      "version": "0.1.0"
+      "description": "Homebrew publishing (taps, formulae, tap CI, homebrew-core submission), evolutionary database design (expand-contract migrations, SQL and NoSQL), Sirivision managed-switch CLI configuration",
+      "version": "0.2.0"
     },
     {
       "name": "sccgo",
