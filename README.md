@@ -67,13 +67,13 @@ skills directory (for example `~/.agents/skills/`). Each skill is a folder with 
 ### npx skills (any agent)
 
 ```
-npx skills add ConsulTent/ai-skills -s homebrew-publishing -g -a <agent> -y
+npx skills add ConsulTent/ai-skills -s homebrew-publishing -s evolutionary-database-design -s sirivision-config -g -a <agent> -y
 ```
 
 The [skills CLI](https://github.com/vercel-labs/skills) indexes the repo's first `skills/`
 directory, which covers `homebrew-publishing`, `evolutionary-database-design` and
-`sirivision-config`. `sccgo` sits one plugin deeper than the scan
-reaches — add it from a local clone:
+`sirivision-config` — keep a `-s` for each one you want, or use `-s '*'` for all three.
+`sccgo` sits one plugin deeper than the scan reaches — add it from a local clone:
 
 ```
 git clone https://github.com/ConsulTent/ai-skills && npx skills add ./ai-skills/plugins/sccgo/skills/sccgo -g -a <agent> -y
